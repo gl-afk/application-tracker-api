@@ -1,3 +1,4 @@
+import os
 from typing import Literal
 from datetime import date
 from fastapi import HTTPException, FastAPI
@@ -17,7 +18,7 @@ def init_db():
         con.close()
 
 def get_connection():
-    con = sqlite3.connect("tracker.db")
+    con = sqlite3.connect(os.environ.get("TRACKER_DB_PATH", "tracker.db"))
     con.row_factory = sqlite3.Row
     cur = con.cursor()
     cur.execute("PRAGMA foreign_keys = ON")
